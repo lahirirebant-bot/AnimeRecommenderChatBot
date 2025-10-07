@@ -1,0 +1,62 @@
+# llmops-k8s.yaml
+#🎯 Why Use Kubernetes?
+#Kubernetes (K8s) is like a super-smart traffic controller for your app. It helps manage, scale, and keep your app running smoothly, even if things go wrong.
+#It automates deployment, scaling, and operations of application containers across clusters of hosts.
+#Remember Docker?
+#Docker puts your app in a container (one box). That's great! But what if:
+
+#Your app gets 1000 users → One container can't handle it! 💥
+#Your container crashes → App goes down! 😱
+#You want to update the app → Have to stop everything! 🛑
+#Need to run on multiple servers → How do you manage them?
+
+#Kubernetes is like a smart manager for your Docker containers.
+#eal-world analogy:
+
+#Docker = A single delivery truck 🚚
+#Kubernetes = An entire logistics company that manages thousands of trucks, routes them, replaces broken ones, and scales up during busy times 🏢📦
+
+#Your file has 2 parts:
+
+#Deployment (how to run your app)
+#Service (how users access your app)
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llmops-app
+  labels:
+    app: llmops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: llmops
+  template:
+    metadata:
+      labels:
+        app: llmops
+    spec:
+      containers:
+        - name: llmops-container
+          image: llmops-app:latest # Use local image
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8501
+          envFrom:
+            - secretRef:
+                name: llmops-secrets
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: llmops-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: llmops
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8501

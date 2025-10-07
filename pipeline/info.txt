@@ -1,0 +1,14 @@
+# this pipline is used to generate responses based on user queries
+ # persist_dir: directory where the vector store is persisted
+    # The pipeline initializes the vector store and the recommender
+    # The recommend method takes a user query and returns a recommendation
+    #Because the vector store is already built and saved in the build_pipeline.py file we are just loading it here
+    #Vector store builder instance.CSV path is empty because we are loading the existing vector store.
+           # Load the existing vector store and create a retriever.Retriever is used to fetch relevant documents based on a query.
+ # Initialize the recommender with the retriever and LLM configuration because the recommender needs a retriever to fetch relevant documents for generating recommendations.
+  #exception handling
+   #log the error and raise a custom exception
+    #This method takes a user query and returns a recommendation   
+      #we are using try catch block becuase this method involves external API calls and retriever operations which can fail due to various reasons for example network issues,invalid queries or issues with the vector store.
+ #this log helps in tracking the queries received by the system
+ #get the recommendation from the recommender.

@@ -1,0 +1,1 @@
+##Pipeline will be used to join all the components that are inside this src folder.Basically, in the src directory you will be creating all the components. In the pipeline directory You will be joining all the components to form a pipeline.

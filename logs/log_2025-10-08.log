@@ -1,0 +1,8 @@
+2025-10-08 01:00:13,323 - INFO - Intializing Recommdation Pipeline
+2025-10-08 01:00:28,489 - INFO - Use pytorch device_name: cpu
+2025-10-08 01:00:28,489 - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-10-08 01:00:33,530 - INFO - Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+2025-10-08 01:00:35,461 - INFO - Pipleine intialized sucesfully...
+2025-10-08 01:01:06,576 - INFO - Recived a query romance anime like i want to eat your pancreas
+2025-10-08 01:01:09,359 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-08 01:01:09,420 - INFO - Recommendation generated sucesfulyy...
