@@ -1,5 +1,13 @@
-# Created by venv; see https://docs.python.org/3/library/venv.html
+# Don't track these files/folders
+.env
+*.env
 venv/
 logs/
-.env
-ANIME_RECOMMENDER.egg-info
+ANIME_RECOMMENDER.egg-info/
+__pycache__/
+*.pyc
+build/
+chroma_db/
+.streamlit/
+.vscode/
+.DS_Store
